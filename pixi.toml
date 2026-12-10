@@ -1,0 +1,19 @@
+[workspace]
+authors = ["Ran <dxr0813@outlook.com>"]
+channels = ["conda-forge"]
+name = "ukcars"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = "3.12.*"
+numpy = ">=2.5.5,<3"
+pandas = ">=3.1.2,<4"
+scikit-learn = ">=1.10.0,<2"
+lightgbm = ">=4.7.0,<5"
+matplotlib = ">=3.11.2,<4"
+seaborn = ">=0.13.2,<0.14"
+jupyterlab = ">=4.6.7,<5"
+pyarrow = ">=26.0.1,<27"
