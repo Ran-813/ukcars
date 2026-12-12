@@ -9,3 +9,10 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python testing and linting
+.pytest_cache/
+.ruff_cache/

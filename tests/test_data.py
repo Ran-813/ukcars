@@ -1,4 +1,4 @@
-"""Unit tests for the data loading module."""
+# Unit tests for the data loading module.
 
 import pandas as pd
 import pytest
@@ -7,7 +7,7 @@ from used_car_price.data import load_data
 
 
 def test_load_data_combines_all_brands(tmp_path):
-    """Test that all nine brand datasets are loaded and combined."""
+    # Test that all nine brand datasets are loaded and combined.
     from used_car_price.data import BRAND_FILES
 
     for filename in BRAND_FILES.values():
@@ -30,6 +30,6 @@ def test_load_data_combines_all_brands(tmp_path):
 
 
 def test_load_data_raises_error_for_missing_file(tmp_path):
-    """Test that a missing CSV file raises FileNotFoundError."""
+    # Test that a missing CSV file raises FileNotFoundError.
     with pytest.raises(FileNotFoundError):
         load_data(data_dir=tmp_path)

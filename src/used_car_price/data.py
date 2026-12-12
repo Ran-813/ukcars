@@ -1,4 +1,4 @@
-"""Functions for loading the raw used car datasets."""
+# Functions for loading the raw used car datasets.
 
 from pathlib import Path
 
@@ -25,18 +25,18 @@ BRAND_FILES = {
 
 
 def load_data(data_dir: Path = RAW_DATA_DIR) -> pd.DataFrame:
-    """Load and combine the raw CSV files for all nine car brands.
+    # Load and combine the raw CSV files for all nine car brands.
 
-    Parameters
-    ----------
-    data_dir : Path
-        Directory containing the raw brand-specific CSV files.
+    # Parameters
+    # ----------
+    # data_dir : Path
+    #     Directory containing the raw brand-specific CSV files.
 
-    Returns
-    -------
-    pd.DataFrame
-        Combined dataset with a brand column.
-    """
+    # Returns
+    # -------
+    # pd.DataFrame
+    #     Combined dataset with a brand column.
+
     dataframes = []
 
     for brand, filename in BRAND_FILES.items():
