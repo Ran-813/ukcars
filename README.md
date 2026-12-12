@@ -55,7 +55,7 @@ The project is configured as an installable Python package. To install it in edi
 pixi run python -m pip install -e .
 ```
 
-## How to Reproduce the Project
+## Marker’s Quickstart
 
 To reproduce the project workflow:
 
