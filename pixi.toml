@@ -1,5 +1,4 @@
 [workspace]
-authors = ["Ran <dxr0813@outlook.com>"]
 channels = ["conda-forge"]
 name = "ukcars"
 platforms = ["osx-arm64"]

@@ -17,7 +17,7 @@ How do vehicle characteristics predict historical used car listing prices in the
 
 ## Dataset Description
 
-The dataset is the 100,000 UK Used Car Data set published on Kaggle by Aditya Desai.
+The project uses the 100,000 UK Used Car Data set, published by Aditya Desai on Kaggle.
 
 Source: https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes
 
@@ -35,6 +35,10 @@ The project uses nine brand-specific CSV files:
 
 The target variable is `price`. Candidate explanatory variables include vehicle model, year, transmission, mileage, fuel type, tax, fuel economy (mpg), engine size, and brand.
 
+**License:** CC0: Public Domain.
+
+The dataset is attributed to Aditya Desai and is used in accordance with the licence specified on Kaggle.
+
 ## Installation
 
 This project uses Pixi to manage its Python environment and dependencies.
@@ -51,7 +55,7 @@ The project is configured as an installable Python package. To install it in edi
 pixi run python -m pip install -e .
 ```
 
-## Marker’s Quickstart
+## How to Reproduce the Project
 
 To reproduce the project workflow:
 
@@ -74,8 +78,6 @@ To reproduce the project workflow:
    ```bash
    pixi run python scripts/model_training.py
    ```
-
-Note: The commands and workflow will be updated as the project implementation develops.
 
 ## Project Structure
 
@@ -101,4 +103,4 @@ ukcars/
 
 ## AI Use Statement
 
-AI tools were used for learning support, understanding documentation and APIs, and troubleshooting development issues. All project-specific analysis, implementation decisions, code validation, and report conclusions will be reviewed and verified by the author.
+AI tools were used for learning support, understanding documentation and APIs, code development assistance, code review, and troubleshooting. All project-specific analysis, implementation decisions, code validation, and report conclusions were reviewed and verified by the author.
