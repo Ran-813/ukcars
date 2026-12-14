@@ -3,11 +3,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from glum import GeneralizedLinearRegressor
 from lightgbm import LGBMRegressor
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import PartialDependenceDisplay
-from sklearn.linear_model import ElasticNet
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV, KFold, train_test_split
 from sklearn.pipeline import Pipeline
@@ -49,11 +49,7 @@ def main() -> None:
 
     # 2. Modelling Pipeline
 
-    # 2.1 Transform the target variable
-    # Use log-transformed car prices to reduce right skewness.
-    y_train_log = np.log1p(y_train)
-
-    # 2.2 Define numerical and categorical features
+    # 2.1 Define numerical and categorical features
 
     numerical_features = [
         "year",
@@ -70,7 +66,7 @@ def main() -> None:
         "brand",
     ]
 
-    # 2.3 Feature engineering and preprocessing
+    # 2.2 Feature engineering and preprocessing
 
     # Numerical preprocessing for GLM
     glm_numerical_transformer = Pipeline(
@@ -111,24 +107,30 @@ def main() -> None:
         ]
     )
 
-    # 2.4 GLM pipeline
+    # 2.3 GLM pipeline
     glm_pipeline = Pipeline(
         steps=[
             ("preprocessor", glm_preprocessor),
-            ("model", ElasticNet(random_state=1209)),
+            (
+                "model",
+                GeneralizedLinearRegressor(
+                    family="gamma", link="log", random_state=1209
+                ),
+            ),
         ]
     )
 
-    # 2.5 LightGBM pipeline
+    # 2.4 LightGBM pipeline
     lgbm_pipeline = Pipeline(
         steps=[
             ("preprocessor", lgbm_preprocessor),
             (
                 "model",
                 LGBMRegressor(
-                    objective="regression_l2",
+                    objective="gamma",
                     random_state=1209,
                     verbosity=-1,
+                    n_jobs=1,
                 ),
             ),
         ]
@@ -143,7 +145,7 @@ def main() -> None:
 
     # Define the hyperparameter grid for ElasticNet
     glm_param_grid = {
-        "model__alpha": [0.01, 0.1, 1.0, 10.0],
+        "model__alpha": np.logspace(-8, -2, 7),
         "model__l1_ratio": [0.0, 0.5, 1.0],
     }
 
@@ -151,14 +153,14 @@ def main() -> None:
     glm_grid_search = GridSearchCV(
         estimator=glm_pipeline,
         param_grid=glm_param_grid,
-        scoring="neg_mean_squared_error",
+        scoring="neg_mean_gamma_deviance",
         cv=cv,
         n_jobs=-1,
-        verbose=1,
+        verbose=2,
     )
 
     # Fit GridSearchCV using the training data
-    glm_grid_search.fit(X_train, y_train_log)
+    glm_grid_search.fit(X_train, y_train)
 
     # Display the best GLM hyperparameters
     print("Best GLM parameters:", glm_grid_search.best_params_)
@@ -168,24 +170,24 @@ def main() -> None:
 
     # Define the hyperparameter grid for LightGBM
     lgbm_param_grid = {
-        "model__learning_rate": [0.03, 0.05, 0.1],
-        "model__n_estimators": [100, 300],
-        "model__num_leaves": [15, 31, 50],
-        "model__min_child_weight": [0.001, 0.01, 0.1],
+        "model__learning_rate": [0.05, 0.1],
+        "model__n_estimators": [1000, 2000],
+        "model__num_leaves": [127, 255],
+        "model__min_child_weight": [0.001, 1],
     }
 
     # Create GridSearchCV for LightGBM
     lgbm_grid_search = GridSearchCV(
         estimator=lgbm_pipeline,
         param_grid=lgbm_param_grid,
-        scoring="neg_mean_squared_error",
+        scoring="neg_mean_gamma_deviance",
         cv=cv,
         n_jobs=-1,
-        verbose=1,
+        verbose=2,
     )
 
     # Fit GridSearchCV using the training data
-    lgbm_grid_search.fit(X_train, y_train_log)
+    lgbm_grid_search.fit(X_train, y_train)
 
     # Display the best LightGBM hyperparameters
     print("Best LightGBM parameters:", lgbm_grid_search.best_params_)
@@ -210,12 +212,10 @@ def main() -> None:
     # 1. Evaluate the best GLM & LGBM model
 
     # 1.1 Predictions using the best GLM model
-    y_pred_glm_log = best_glm.predict(X_test)
-    y_pred_glm = np.expm1(y_pred_glm_log)  # Inverse log transformation
+    y_pred_glm = best_glm.predict(X_test)
 
     # 1.2 Predictions using the best LightGBM model
-    y_pred_lgbm_log = best_lgbm.predict(X_test)
-    y_pred_lgbm = np.expm1(y_pred_lgbm_log)  # Inverse log transformation
+    y_pred_lgbm = best_lgbm.predict(X_test)
 
     # 1.3 Evaluation metrics for GLM
     glm_mae = mean_absolute_error(y_test, y_pred_glm)
