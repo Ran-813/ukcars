@@ -1,7 +1,7 @@
 [workspace]
 channels = ["conda-forge"]
 name = "ukcars"
-platforms = ["osx-arm64"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
 version = "0.1.0"
 
 [tasks]
@@ -20,3 +20,6 @@ pip = ">=26.3.1,<27"
 pre-commit = ">=4.7.0,<5"
 ruff = ">=0.17.6,<0.18"
 pytest = ">=9.2.0,<10"
+
+[pypi-dependencies]
+used-car-price = { path = ".", editable = true }

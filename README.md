@@ -39,44 +39,39 @@ The target variable is `price`. Candidate explanatory variables include vehicle 
 
 The dataset is attributed to Aditya Desai and is used in accordance with the licence specified on Kaggle.
 
-## Installation
-
-This project uses Pixi to manage its Python environment and dependencies.
-
-Clone the repository and navigate to the project directory. Then install the environment:
-
-```bash
-pixi install
-```
-
-The project is configured as an installable Python package. To install it in editable mode, run:
-
-```bash
-pixi run python -m pip install -e .
-```
-
 ## Marker’s Quickstart
 
-To reproduce the project workflow:
+This project uses [Pixi](https://pixi.sh) to manage its environment.
+Run all commands from the repository root.
 
-1. Install the Pixi environment using `pixi install`.
-2. Place the original CSV files in `data/raw/`.
-3. Run the data preparation script:
+1. Install the environment. This also installs the project as an editable package:
+
+   ```bash
+   pixi install
+   ```
+
+2. Prepare the data (the raw CSV files are already in `data/raw/`):
 
    ```bash
    pixi run python scripts/prepare_data.py
    ```
 
-4. Open the EDA and cleaning notebook:
+3. Open `notebooks/eda_cleaning.ipynb` to view the EDA and cleaning:
 
    ```bash
    pixi run jupyter lab notebooks/eda_cleaning.ipynb
    ```
 
-5. Train and evaluate the models:
+4. Train and evaluate the models:
 
    ```bash
    pixi run python scripts/model_training.py
+   ```
+
+5. Run the unit tests:
+
+   ```bash
+   pixi run python -m pytest
    ```
 
 ## Project Structure
