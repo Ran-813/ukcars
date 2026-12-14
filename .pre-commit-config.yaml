@@ -5,10 +5,10 @@ repos:
         name: Ruff check
         entry: pixi run ruff check --fix
         language: system
-        types: [python]
+        types_or: [python, jupyter]
 
       - id: ruff-format
         name: Ruff format
         entry: pixi run ruff format
         language: system
-        types: [python]
+        types_or: [python, jupyter]
