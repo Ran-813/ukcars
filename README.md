@@ -1,19 +1,16 @@
-# Modelling Historical UK Used Car Listing Prices
+# Modelling UK Used Car Prices
 
 ## Project Overview
 
-This project investigates how vehicle characteristics can be used to predict historical used car listing prices in the UK.
+This project investigates how vehicle characteristics can be used to predict uk used car prices, and compares two modelling approaches:
 
-It compares two machine learning approaches:
-
-- Generalised Linear Model (GLM)
-- LightGBM (LGBM)
-
-The project explores the predictive value of vehicle characteristics and examines whether a non-linear model can capture relationships that a Generalised Linear Model may not fully represent.
+- a Generalised Linear Model (GLM) with a Gamma distribution and log link
+- a gradient boosted tree model (LightGBM) with a Gamma objective
 
 ## Research Question
 
-How do vehicle characteristics predict historical used car listing prices in the UK, and can LightGBM capture non-linear relationships more effectively than a Generalised Linear Model?
+How well can vehicle characteristics predict uk used car prices, and can LightGBM capture non-linear relationships more effectively than a Generalised Linear Model?
+
 
 ## Dataset Description
 
@@ -21,7 +18,7 @@ The project uses the 100,000 UK Used Car Data set, published by Aditya Desai on 
 
 Source: https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes
 
-The project uses nine brand-specific CSV files:
+Nine brand-specific CSV files are included in `data/raw/`: 
 
 - Audi
 - BMW
@@ -33,11 +30,9 @@ The project uses nine brand-specific CSV files:
 - Vauxhall
 - Volkswagen
 
-The target variable is `price`. Candidate explanatory variables include vehicle model, year, transmission, mileage, fuel type, tax, fuel economy (mpg), engine size, and brand.
+The target variable is `price` (£). The features are model, registration year, transmission, mileage, fuel type, road tax, fuel efficiency (mpg), engine size and brand.
 
 **License:** CC0: Public Domain.
-
-The dataset is attributed to Aditya Desai and is used in accordance with the licence specified on Kaggle.
 
 ## Marker’s Quickstart
 
@@ -50,23 +45,25 @@ Run all commands from the repository root.
    pixi install
    ```
 
-2. Prepare the data (the raw CSV files are already in `data/raw/`):
+2. Prepare the data (the raw CSV files are already in `data/raw/`). This creates `data/prepared_v1.parquet`:
 
    ```bash
    pixi run python scripts/prepare_data.py
    ```
 
-3. Open `notebooks/eda_cleaning.ipynb` to view the EDA and cleaning:
+3. Open the EDA and cleaning notebook:
 
    ```bash
    pixi run jupyter lab notebooks/eda_cleaning.ipynb
    ```
 
-4. Train and evaluate the models:
+4. Train, evaluate and interpret both models. Hyperparameter tuning takes around 20–40 minutes:
 
    ```bash
    pixi run python scripts/model_training.py
    ```
+
+   Results are saved to `reports/` (tables) and `reports/figures/` (figures).
 
 5. Run the unit tests:
 
@@ -79,18 +76,26 @@ Run all commands from the repository root.
 ```text
 ukcars/
 ├── data/
-│   ├── raw/
-│   └── prepared_v1.parquet
+│   ├── raw/                      # Original brand-specific CSV files
+│   └── prepared_v1.parquet       # Cleaned dataset
 ├── notebooks/
-│   └── eda_cleaning.ipynb
+│   └── eda_cleaning.ipynb        # Exploratory data analysis and cleaning
 ├── scripts/
-│   ├── prepare_data.py
-│   └── model_training.py
+│   ├── prepare_data.py           # Load, clean and save the data
+│   └── model_training.py         # Tune, evaluate and interpret the models
 ├── src/
 │   └── used_car_price/
-├── tests/
+│       ├── data.py               # Load the raw data
+│       ├── preprocessing.py      # Clean the data
+│       ├── feature_engineering.py  # Custom scikit-learn transformer
+│       ├── modelling.py          # Model pipelines and tuning
+│       ├── evaluation.py         # Metrics and feature importance
+│       └── plotting.py           # EDA and evaluation plots
+├── tests/                        # Unit tests
 ├── reports/
-│   └── figures/
+│   ├── figures/                  # Predicted vs actual plot and PDPs
+│   ├── model_performance.csv     # Test set metrics
+│   ├── feature_importance.csv    # Permutation importance
 ├── pixi.toml
 ├── pyproject.toml
 └── README.md

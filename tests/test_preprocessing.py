@@ -91,3 +91,13 @@ def test_clean_data_preserves_original_data():
     clean_data(df)
 
     pd.testing.assert_frame_equal(df, original)
+
+
+def test_clean_data_caps_high_mpg():
+    # Test that MPG values above the cap are set to the cap.
+
+    df = create_sample_data()
+    df.loc[0, "mpg"] = 470.8
+    result = clean_data(df)
+
+    assert result["mpg"].max() == 100

@@ -22,3 +22,16 @@ def test_log_transformer(value, expected):
         transformed,
         np.array([[expected]]),
     )
+
+
+def test_log_transformer_keeps_missing_values():
+    X = np.array([[np.nan, 1.0]])
+    result = LogTransformer().fit_transform(X)
+
+    assert np.isnan(result[0, 0])
+    assert result[0, 1] == pytest.approx(np.log(2))
+
+
+def test_log_transformer_rejects_negative_values():
+    with pytest.raises(ValueError):
+        LogTransformer().fit_transform(np.array([[-1.0]]))
