@@ -69,6 +69,32 @@ def plot_price_by_category(
     return fig
 
 
+def plot_price_relationships(df: pd.DataFrame, features: dict[str, str]) -> Figure:
+    """Scatter price against numerical features, one panel each.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Data containing ``price`` and the numerical features.
+    features : dict[str, str]
+        Features to plot, mapped to their axis labels.
+
+    Returns
+    -------
+    Figure
+        Side-by-side scatter plots with a shared price axis.
+    """
+    fig, axes = plt.subplots(
+        1, len(features), figsize=(6 * len(features), 5), sharey=True
+    )
+    for ax, (feature, label) in zip(axes, features.items()):
+        ax.scatter(df[feature], df["price"], alpha=0.1, s=5)
+        ax.set_xlabel(label)
+    axes[0].set_ylabel("Price (£)")
+    fig.tight_layout()
+    return fig
+
+
 def plot_predicted_vs_actual(
     y_true: pd.Series, predictions: dict[str, np.ndarray]
 ) -> Figure:
