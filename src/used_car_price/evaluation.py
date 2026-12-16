@@ -110,11 +110,14 @@ def tabulate_cv_results(search: GridSearchCV) -> pd.DataFrame:
     table.columns = [col.removeprefix("model__") for col in table.columns]
     table["CV deviance"] = -results["mean_test_score"]
     table["CV std"] = results["std_test_score"]
-    return table.sort_values("CV deviance").reset_index(drop=True)
+    return table.sort_values("CV deviance", kind="stable").reset_index(drop=True)
 
 
 def compute_importances(
-    models: dict[str, Pipeline], X: pd.DataFrame, y: pd.Series
+    models: dict[str, Pipeline],
+    X: pd.DataFrame,
+    y: pd.Series,
+    random_state: int = 1209,
 ) -> pd.DataFrame:
     """Permutation importance of every feature for each model.
 
@@ -126,6 +129,8 @@ def compute_importances(
         Features of the evaluation set.
     y : pd.Series
         Target of the evaluation set.
+    random_state : int
+        Seed for shuffling the features.
 
     Returns
     -------
@@ -133,6 +138,7 @@ def compute_importances(
         Mean increase in Gamma deviance when each feature is shuffled,
         with its standard deviation across repeats.
     """
+
     importances = {}
     for name, model in models.items():
         result = permutation_importance(
@@ -141,7 +147,7 @@ def compute_importances(
             y,
             scoring="neg_mean_gamma_deviance",
             n_repeats=5,
-            random_state=1209,
+            random_state=random_state,
         )
         importances[name] = result.importances_mean
         importances[f"{name} std"] = result.importances_std

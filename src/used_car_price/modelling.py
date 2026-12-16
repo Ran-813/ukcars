@@ -26,7 +26,7 @@ LGBM_PARAM_GRID = {
     "model__learning_rate": [0.05, 0.1],
     "model__n_estimators": [500, 1000, 2000],
     "model__num_leaves": [63, 127, 255],
-    "model__min_child_weight": [0.001, 1],
+    "model__min_child_weight": [1, 100],
 }
 
 

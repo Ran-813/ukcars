@@ -69,7 +69,7 @@ def main() -> None:
     plt.close(fig)
 
     # 4. Permutation importance of every feature
-    importances = compute_importances(models, X_test, y_test)
+    importances = compute_importances(models, X_test, y_test, RANDOM_STATE)
     importances = importances.sort_values("LightGBM", ascending=False)
     print("\nPermutation importance (increase in Gamma deviance)")
     print(importances.round(4))

@@ -93,9 +93,11 @@ ukcars/
 │       └── plotting.py           # EDA and evaluation plots
 ├── tests/                        # Unit tests
 ├── reports/
-│   ├── figures/                  # Predicted vs actual plot and PDPs
+│   ├── figures/                  # EDA and model evaluation figures
+│   ├── cv_results_glm.csv        # Cross-validation results, GLM
+│   ├── cv_results_lightgbm.csv   # Cross-validation results, LightGBM
 │   ├── model_performance.csv     # Test set metrics
-│   ├── feature_importance.csv    # Permutation importance
+│   └── feature_importance.csv    # Permutation importance
 ├── pixi.toml
 ├── pyproject.toml
 └── README.md
