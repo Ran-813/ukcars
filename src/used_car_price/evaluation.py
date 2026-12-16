@@ -91,6 +91,28 @@ def summarise_search(search: GridSearchCV) -> dict[str, float]:
     }
 
 
+def tabulate_cv_results(search: GridSearchCV) -> pd.DataFrame:
+    """Cross-validated deviance of every candidate, best first.
+
+    Parameters
+    ----------
+    search : GridSearchCV
+        Fitted grid search scored with negative mean Gamma deviance.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per hyperparameter combination, with its mean CV deviance
+        and standard deviation across folds.
+    """
+    results = pd.DataFrame(search.cv_results_)
+    table = pd.DataFrame(list(results["params"]))
+    table.columns = [col.removeprefix("model__") for col in table.columns]
+    table["CV deviance"] = -results["mean_test_score"]
+    table["CV std"] = results["std_test_score"]
+    return table.sort_values("CV deviance").reset_index(drop=True)
+
+
 def compute_importances(
     models: dict[str, Pipeline], X: pd.DataFrame, y: pd.Series
 ) -> pd.DataFrame:

@@ -9,6 +9,7 @@ from used_car_price.evaluation import (
     compute_importances,
     evaluate_regression,
     summarise_search,
+    tabulate_cv_results,
 )
 from used_car_price.modelling import (
     GLM_PARAM_GRID,
@@ -48,6 +49,9 @@ def main() -> None:
     for name, search in searches.items():
         print(f"\n{name} best parameters: {search.best_params_}")
         print(f"{name} cross-validation: {summarise_search(search)}")
+        cv_table = tabulate_cv_results(search)
+        cv_table = cv_table.round({"CV deviance": 5, "CV std": 5})
+        cv_table.to_csv(REPORTS_DIR / f"cv_results_{name.lower()}.csv", index=False)
 
     # 3. Evaluate the tuned models on the test set
     models = {name: search.best_estimator_ for name, search in searches.items()}
