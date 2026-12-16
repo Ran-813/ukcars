@@ -4,7 +4,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from matplotlib.ticker import MaxNLocator
 from sklearn.inspection import partial_dependence
 from sklearn.pipeline import Pipeline
 
@@ -133,10 +135,58 @@ def plot_predicted_vs_actual(
     return fig
 
 
+def _plot_partial_dependence_panel(
+    ax: Axes, models: dict[str, Pipeline], X: pd.DataFrame, feature: str
+) -> None:
+    """Draw the partial dependence of one feature for all models.
+
+    Parameters
+    ----------
+    ax : Axes
+        Axis to draw on.
+    models : dict[str, Pipeline]
+        Fitted models, keyed by model name.
+    X : pd.DataFrame
+        Data over which predictions are averaged.
+    feature : str
+        Feature to plot.
+    """
+    is_numeric = pd.api.types.is_numeric_dtype(X[feature])
+    X_plot = X.astype({feature: float}) if is_numeric else X
+
+    for name, model in models.items():
+        result = partial_dependence(
+            model,
+            X_plot,
+            features=[feature],
+            categorical_features=None if is_numeric else [feature],
+            grid_resolution=50,
+            kind="average",
+        )
+        curve = pd.Series(result["average"][0], index=result["grid_values"][0])
+
+        if is_numeric:
+            ax.plot(curve.index, curve, label=name)
+        else:
+            order = X[feature].value_counts().head(15).index
+            ax.plot(order, curve.loc[order], "o", label=name)
+
+    ax.set_title(feature)
+    if pd.api.types.is_integer_dtype(X[feature]):
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    if not is_numeric:
+        ax.tick_params(axis="x", labelrotation=45)
+        for label in ax.get_xticklabels():
+            label.set_horizontalalignment("right")
+
+
 def plot_partial_dependence(
     models: dict[str, Pipeline], X: pd.DataFrame, features: list[str]
 ) -> Figure:
     """Plot the partial dependence of each feature for all models.
+
+    Numerical features are shown in the top row and categorical features in
+    the bottom row, with one legend for the whole figure.
 
     Parameters
     ----------
@@ -150,36 +200,23 @@ def plot_partial_dependence(
     Returns
     -------
     Figure
-        Vertically aligned partial dependence plots.
+        Partial dependence plots arranged by feature type.
     """
-    fig, axes = plt.subplots(len(features), 1, figsize=(10, 4 * len(features)))
+    numerical = [f for f in features if pd.api.types.is_numeric_dtype(X[f])]
+    categorical = [f for f in features if f not in numerical]
+    rows = [group for group in (numerical, categorical) if group]
 
-    for ax, feature in zip(axes, features):
-        is_numeric = pd.api.types.is_numeric_dtype(X[feature])
-        X_plot = X.astype({feature: float}) if is_numeric else X
+    fig = plt.figure(figsize=(15, 4.5 * len(rows)), layout="constrained")
+    subfigs = fig.subfigures(len(rows), 1, squeeze=False)[:, 0]
 
-        for name, model in models.items():
-            result = partial_dependence(
-                model,
-                X_plot,
-                features=[feature],
-                categorical_features=None if is_numeric else [feature],
-                grid_resolution=50,
-                kind="average",
-            )
-            curve = pd.Series(result["average"][0], index=result["grid_values"][0])
+    row_axes = []
+    for subfig, group in zip(subfigs, rows):
+        axes = subfig.subplots(1, len(group), squeeze=False)[0]
+        for ax, feature in zip(axes, group):
+            _plot_partial_dependence_panel(ax, models, X, feature)
+        axes[0].set_ylabel("Average predicted price (£)")
+        row_axes.append(axes)
 
-            if is_numeric:
-                ax.plot(curve.index, curve, label=name)
-            else:
-                order = X[feature].value_counts().head(15).index
-                ax.plot(order, curve.loc[order], "o", label=name)
-
-        ax.set_xlabel(feature)
-        ax.set_ylabel("Average predicted price (£)")
-        ax.set_title(f"Partial dependence on {feature}")
-        ax.tick_params(axis="x", rotation=0 if is_numeric else 45)
-        ax.legend()
-
-    fig.tight_layout()
+    handles, labels = row_axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper center", ncols=len(labels))
     return fig
