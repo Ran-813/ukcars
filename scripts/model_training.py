@@ -46,11 +46,9 @@ def main() -> None:
             build_lgbm_pipeline(), LGBM_PARAM_GRID, X_train, y_train
         ),
     }
-    cv_tables = {}
     for name, search in searches.items():
         print(f"\n{name} best parameters: {search.best_params_}")
-        cv_tables[name] = tabulate_cv_results(search)
-        cv_tables[name].round({"CV deviance": 5, "CV std": 5}).to_csv(
+        tabulate_cv_results(search).round({"CV deviance": 5, "CV std": 5}).to_csv(
             REPORTS_DIR / f"cv_results_{name.lower()}.csv", index=False
         )
 
@@ -64,14 +62,6 @@ def main() -> None:
     print(cv_summary.round(5))
     print(f"Reduction in CV deviance: {gap / deviance['GLM']:.1%}")
     print(f"Gap in fold standard deviations: {gap / cv_summary['CV std'].max():.1f}")
-
-    # Spread of the three best LightGBM configurations
-    lgbm_cv = cv_tables["LightGBM"]
-    spread = lgbm_cv["CV deviance"].iloc[2] - lgbm_cv["CV deviance"].iloc[0]
-    print(
-        "LightGBM top 3 spread in fold standard deviations: "
-        f"{spread / lgbm_cv['CV std'].iloc[0]:.2f}"
-    )
 
     # 3. Evaluate the tuned models on the test set
     models = {name: search.best_estimator_ for name, search in searches.items()}
