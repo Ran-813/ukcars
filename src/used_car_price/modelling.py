@@ -10,19 +10,19 @@ from sklearn.model_selection import GridSearchCV, KFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, SplineTransformer, StandardScaler
 
-# Random split seed
+# Seed for the train/test split, cross-validation and estimators
 RANDOM_STATE = 1209
 
 NUMERICAL_FEATURES = ["year", "mileage", "tax", "mpg", "engineSize"]
 CATEGORICAL_FEATURES = ["model", "transmission", "fuelType", "brand"]
 
 # Hyperparameter grids searched with cross-validation
-GLM_PARAM_GRID = {
-    "model__alpha": np.logspace(-8, -2, 7),
+GLM_PARAM_GRID: dict[str, list[float]] = {
+    "model__alpha": np.logspace(-8, -2, 7).tolist(),
     "model__l1_ratio": [0.0, 0.5, 1.0],
 }
 
-LGBM_PARAM_GRID = {
+LGBM_PARAM_GRID: dict[str, list[float]] = {
     "model__learning_rate": [0.05, 0.1],
     "model__n_estimators": [500, 1000, 2000],
     "model__num_leaves": [63, 127, 255],
@@ -116,7 +116,7 @@ def build_lgbm_pipeline() -> Pipeline:
 
 def tune_model(
     pipeline: Pipeline,
-    param_grid: dict[str, list],
+    param_grid: dict[str, list[float]],
     X_train: pd.DataFrame,
     y_train: pd.Series,
 ) -> GridSearchCV:
@@ -126,7 +126,7 @@ def tune_model(
     ----------
     pipeline : Pipeline
         Unfitted model pipeline.
-    param_grid : dict[str, list]
+    param_grid : dict[str, list[float]]
         Hyperparameter values to search.
     X_train : pd.DataFrame
         Training features.
