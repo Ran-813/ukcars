@@ -18,7 +18,7 @@ The project uses the 100,000 UK Used Car Data set, published by Aditya Desai on 
 
 Source: https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes
 
-Nine brand-specific CSV files are included in `data/raw/`: 
+Nine brand-specific CSV files are included in `data/raw/`:
 
 - Audi
 - BMW
@@ -87,7 +87,7 @@ ukcars/
 │   └── used_car_price/
 │       ├── data.py               # Load the raw data
 │       ├── preprocessing.py      # Clean the data
-│       ├── feature_engineering.py  # Custom scikit-learn transformer
+│       ├── feature_engineering.py  # Custom transformer (testing only)
 │       ├── modelling.py          # Model pipelines and tuning
 │       ├── evaluation.py         # Metrics and feature importance
 │       └── plotting.py           # EDA and evaluation plots
