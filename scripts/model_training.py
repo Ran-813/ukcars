@@ -61,7 +61,6 @@ def main() -> None:
     print("\nCross-validation comparison")
     print(cv_summary.round(5))
     print(f"Reduction in CV deviance: {gap / deviance['GLM']:.1%}")
-    print(f"Gap in fold standard deviations: {gap / cv_summary['CV std'].max():.1f}")
 
     # 3. Evaluate the tuned models on the test set
     models = {name: search.best_estimator_ for name, search in searches.items()}
