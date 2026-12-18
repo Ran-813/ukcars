@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project investigates how vehicle characteristics can be used to predict UK used car prices, and compares two modelling approaches:
+This project investigates how vehicle characteristics can be used to predict UK used car listing prices, and compares two modelling approaches:
 
 - a Generalised Linear Model (GLM) with a Gamma distribution and log link
 - a gradient boosted tree model (LightGBM) with a Gamma objective
