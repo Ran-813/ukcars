@@ -9,7 +9,7 @@ This project investigates how vehicle characteristics can be used to predict UK 
 
 ## Research Question
 
-How well can vehicle characteristics predict UK used car prices, and can LightGBM capture non-linear relationships more effectively than a Generalised Linear Model?
+How well can vehicle characteristics predict UK used car prices, and can LightGBM outperform Generalised Linear Model?
 
 
 ## Dataset Description
@@ -87,7 +87,7 @@ ukcars/
 │   └── used_car_price/
 │       ├── data.py               # Load the raw data
 │       ├── preprocessing.py      # Clean the data
-│       ├── feature_engineering.py  # Custom transformer (testing only)
+│       ├── feature_engineering.py  # Custom transformer (tested, not used in the final pipelines)
 │       ├── modelling.py          # Model pipelines and tuning
 │       ├── evaluation.py         # Metrics and feature importance
 │       └── plotting.py           # EDA and evaluation plots
