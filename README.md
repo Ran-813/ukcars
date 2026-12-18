@@ -9,7 +9,7 @@ This project investigates how vehicle characteristics can be used to predict UK 
 
 ## Research Question
 
-How well can vehicle characteristics predict UK used car prices, and can LightGBM outperform Generalised Linear Model?
+How well can vehicle characteristics predict UK used car prices, and can LightGBM outperform a Generalised Linear Model?
 
 
 ## Dataset Description
